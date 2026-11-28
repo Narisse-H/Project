@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 //using System.Windows.Shapes;
 using System.IO;
 using Microsoft.Win32;
+using System.Text.Json;
 
 namespace ProjectEditor;
 
@@ -26,6 +27,7 @@ public partial class MainWindow : Window
     //Script Part
     private string file_path = string.Empty;
     private string api_key = string.Empty;
+    private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
     private sealed class Config_file
     {
         public string Config_api_key { get; set; } = string.Empty;
@@ -98,10 +100,40 @@ public partial class MainWindow : Window
         //MessageBox.Show("按钮接通了(OnSaveClick)!");
     }
 
+    private static string GetSettingsPath()
+    {
+        var dir = Path.Combine(AppContext.BaseDirectory, "config");
+        Directory.CreateDirectory(dir);
+        return Path.Combine(dir, "settings.json");
+    }
+
+    private static void SaveSettings(Config_file s)
+    {
+        File.WriteAllText(GetSettingsPath(),JsonSerializer.Serialize(s, JsonOpts));
+    }
+
+    private static Config_file? LoadSettings()
+    {
+        var path = GetSettingsPath();
+        if (!File.Exists(path))
+        {
+            return null;
+        }
+
+        try
+        {
+            return JsonSerializer.Deserialize<Config_file>(File.ReadAllText(path));
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     private void OnSendClick(object sender, RoutedEventArgs e)
     {
         var input = InputBox.Text.Trim();
-        if (string.IsNullOrEmpty(api_key))
+        if (string.IsNullOrEmpty(api_key) || input == "/API Key")
         {
             var api_window = new SubWindow();
             api_window.Owner = this;
@@ -109,12 +141,9 @@ public partial class MainWindow : Window
             {
                 api_key = api_window.output_api_key;
             }
+            InputBox.Clear();
         }
-        if (ChatContentText.Text == "")
-        {
-            ChatContentText.Text = string.Empty;
-        }
-        if (input.Length != 0)
+        else if (input.Length != 0)
         {
             ChatContentText.Text += $"你：{input}{Environment.NewLine}";
             InputBox.Clear();
@@ -123,10 +152,4 @@ public partial class MainWindow : Window
         //MessageBox.Show("按钮接通了(OnSendClick)!");
     }
 
-    private static string GetSettingsPath()
-    {
-        var dir = Path.Combine(AppContext.BaseDirectory, "config");
-        Directory.CreateDirectory(dir);
-        return Path.Combine(dir, "settings.json");
-    }
 }
