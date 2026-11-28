@@ -25,7 +25,7 @@ public partial class SubWindow : Window
     private void OnSaveClick(object sender, RoutedEventArgs e)
     {
         var api_key = ApiKeyTextBox.Text.Trim();
-        if (!string.IsNullOrEmpty(api_key))
+        if (api_key.Length != 0)
         {
             output_api_key = api_key;
             DialogResult = true;

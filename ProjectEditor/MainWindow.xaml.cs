@@ -26,6 +26,10 @@ public partial class MainWindow : Window
     //Script Part
     private string file_path = string.Empty;
     private string api_key = string.Empty;
+    private sealed class Config_file
+    {
+        public string Config_api_key { get; set; } = string.Empty;
+    }
     private void OnOpenClick(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFileDialog
@@ -110,12 +114,19 @@ public partial class MainWindow : Window
         {
             ChatContentText.Text = string.Empty;
         }
-        if (!string.IsNullOrEmpty(input))
+        if (input.Length != 0)
         {
             ChatContentText.Text += $"你：{input}{Environment.NewLine}";
             InputBox.Clear();
             ChatScrollViewer.ScrollToEnd();
         }
         //MessageBox.Show("按钮接通了(OnSendClick)!");
+    }
+
+    private static string GetSettingsPath()
+    {
+        var dir = Path.Combine(AppContext.BaseDirectory, "config");
+        Directory.CreateDirectory(dir);
+        return Path.Combine(dir, "settings.json");
     }
 }
