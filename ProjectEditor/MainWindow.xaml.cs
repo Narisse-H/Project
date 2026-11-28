@@ -22,6 +22,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        var config = LoadSettings();
+        if (config != null)
+        {
+            api_key = config.Config_api_key;
+        }
     }
 
     //Script Part
@@ -104,7 +109,7 @@ public partial class MainWindow : Window
     {
         var dir = Path.Combine(AppContext.BaseDirectory, "config");
         Directory.CreateDirectory(dir);
-        return Path.Combine(dir, "settings.json");
+        return Path.Combine(dir, "config.json");
     }
 
     private static void SaveSettings(Config_file s)
@@ -140,6 +145,7 @@ public partial class MainWindow : Window
             if (api_window.ShowDialog() == true)
             {
                 api_key = api_window.output_api_key;
+                SaveSettings(new Config_file { Config_api_key = api_key });
             }
             InputBox.Clear();
         }
