@@ -36,6 +36,8 @@ public partial class MainWindow : Window
     private sealed class Config_file
     {
         public string Config_api_key { get; set; } = string.Empty;
+        public string BaseUrl       { get; set; } = "https://api.deepseek.com";
+        public string Model         { get; set; } = "deepseek-flash";
     }
     private void OnOpenClick(object sender, RoutedEventArgs e)
     {
