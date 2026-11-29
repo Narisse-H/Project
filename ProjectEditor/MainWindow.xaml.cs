@@ -1,17 +1,4 @@
-﻿// ══════════════════════════════════════════════════════════════════════════════
-//  MainWindow.xaml.cs —— 主窗口的逻辑
-//
-//  这份文件里有两块"值得慢慢读"的地方：
-//    ① JSON 相关：Config_file 类 / SaveSettings / LoadSettings / AskAsync 里的请求体组装
-//    ② 网络相关：AskAsync 里的「建请求 → 加头 → 装 Body → 发送 → 解析」五步
-//  其余是打开/保存文件和聊天界面的胶水代码。
-//
-//  ⚠️ 记住一条：这里有两份完全不同的 JSON，别混了
-//     · config.json      → 你自己的配置文件，键名 = C# 属性名（PascalCase）
-//     · 请求体 JSON       → DeepSeek 的接口，键名必须精确匹配（全小写 snake_case）
-// ══════════════════════════════════════════════════════════════════════════════
-
-using System.Text;
+﻿using System.Text;
 using System.Windows;                   // Window / MessageBox / RoutedEventArgs
 using System.Windows.Controls;
 using System.Windows.Data;
