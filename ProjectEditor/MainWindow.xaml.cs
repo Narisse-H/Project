@@ -11,6 +11,7 @@ using System.Windows.Navigation;
 using System.IO;
 using Microsoft.Win32;
 using System.Text.Json;
+using System.Net.Http;
 
 namespace ProjectEditor;
 
@@ -32,13 +33,46 @@ public partial class MainWindow : Window
     //Script Part
     private string file_path = string.Empty;
     private string api_key = string.Empty;
+    private static readonly HttpClient http = new();
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
     private sealed class Config_file
     {
         public string Config_api_key { get; set; } = string.Empty;
-        public string BaseUrl       { get; set; } = "https://api.deepseek.com";
-        public string Model         { get; set; } = "deepseek-flash";
+        public string BaseUrl { get; set; } = "https://api.deepseek.com";
+        public string Model { get; set; } = "deepseek-flash";
     }
+    private static async Task<string> AskAsync(string question)
+    {
+        var cfg = LoadSettings() ?? new Config_file();
+
+        var body = new
+        {
+            model = cfg.Model,
+            stream = false,
+            messages = new[]
+            {
+                new { role = "user", content = question }
+            }
+        };
+        var json = JsonSerializer.Serialize(body);
+
+        using var req = new HttpRequestMessage(
+            HttpMethod.Post, cfg.BaseUrl + "/chat/completions");
+        req.Headers.Add("Authorization", "Bearer " + cfg.Config_api_key);
+        req.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+        using var resp = await http.SendAsync(req);
+        resp.EnsureSuccessStatusCode();
+
+        var text = await resp.Content.ReadAsStringAsync();
+        using var doc = JsonDocument.Parse(text);
+        return doc.RootElement
+                .GetProperty("choices")[0]
+                .GetProperty("message")
+                .GetProperty("content")
+                .GetString() ?? "";
+    }
+
     private void OnOpenClick(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFileDialog
@@ -51,9 +85,9 @@ public partial class MainWindow : Window
         {
             try
             {
-                EditorBox.Text = File.ReadAllText(dialog.FileName);   //EditorBox: from .xaml
-                FileNameText.Text = Path.GetFileName(dialog.FileName);   //FileNameText: from .xaml
-                FilePathText.Text = dialog.FileName;   //FilePathText: from .xaml
+                EditorBox.Text = File.ReadAllText(dialog.FileName);         //EditorBox: from .xaml
+                FileNameText.Text = Path.GetFileName(dialog.FileName);      //FileNameText: from .xaml
+                FilePathText.Text = dialog.FileName;                        //FilePathText: from .xaml
                 file_path = dialog.FileName;
             }
             catch (Exception ex)
@@ -116,7 +150,7 @@ public partial class MainWindow : Window
 
     private static void SaveSettings(Config_file s)
     {
-        File.WriteAllText(GetSettingsPath(),JsonSerializer.Serialize(s, JsonOpts));
+        File.WriteAllText(GetSettingsPath(), JsonSerializer.Serialize(s, JsonOpts));
     }
 
     private static Config_file? LoadSettings()
