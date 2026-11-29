@@ -38,26 +38,29 @@ public partial class MainWindow : Window
     private sealed class Config_file
     {
         public string Config_api_key { get; set; } = string.Empty;
-        public string BaseUrl { get; set; } = "https://api.deepseek.com";
+        public string Base_url { get; set; } = "https://api.deepseek.com";
         public string Model { get; set; } = "deepseek-flash";
+        public bool   Thinking_enabled { get; set; } = true;
+        public string Reasoning_effort { get; set; } = "high";
     }
     private static async Task<string> AskAsync(string question)
     {
         var cfg = LoadSettings() ?? new Config_file();
 
-        var body = new
+        var payload = new Dictionary<string, object?>
         {
-            model = cfg.Model,
-            stream = false,
-            messages = new[]
-            {
-                new { role = "user", content = question }
-            }
+            ["model"]    = cfg.Model,
+            ["stream"]   = false,
+            ["thinking"] = new { type = cfg.Thinking_enabled ? "enabled" : "disabled" },
+            ["messages"] = new[] { new { role = "user", content = question } }
         };
-        var json = JsonSerializer.Serialize(body);
+
+        if (cfg.Thinking_enabled)
+            payload["reasoning_effort"] = cfg.Reasoning_effort;
+        var json = JsonSerializer.Serialize(payload);
 
         using var req = new HttpRequestMessage(
-            HttpMethod.Post, cfg.BaseUrl + "/chat/completions");
+            HttpMethod.Post, cfg.Base_url + "/chat/completions");
         req.Headers.Add("Authorization", "Bearer " + cfg.Config_api_key);
         req.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
@@ -181,7 +184,9 @@ public partial class MainWindow : Window
             if (api_window.ShowDialog() == true)
             {
                 api_key = api_window.output_api_key;
-                SaveSettings(new Config_file { Config_api_key = api_key });
+                var cfg = LoadSettings() ?? new Config_file();
+                cfg.Config_api_key = api_key;
+                SaveSettings(cfg);
             }
             InputBox.Clear();
         }
