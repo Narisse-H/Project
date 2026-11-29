@@ -171,7 +171,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnSendClick(object sender, RoutedEventArgs e)
+    private async void OnSendClick(object sender, RoutedEventArgs e)
     {
         var input = InputBox.Text.Trim();
         if (string.IsNullOrEmpty(api_key) || input == "/API Key")
@@ -185,11 +185,38 @@ public partial class MainWindow : Window
             }
             InputBox.Clear();
         }
+        else if (input == "/Check API Key")
+        {
+            if (string.IsNullOrEmpty(api_key))
+            {
+                ChatContentText.Text += $"(API Key 未设置){Environment.NewLine}";
+            }
+            else
+            {
+                ChatContentText.Text += $"(当前 API Key:{api_key}){Environment.NewLine}";
+            }
+            InputBox.Clear();
+        }
         else if (input.Length != 0)
         {
             ChatContentText.Text += $"你：{input}{Environment.NewLine}";
             InputBox.Clear();
             ChatScrollViewer.ScrollToEnd();
+
+            try
+            {
+                var answer = await AskAsync(input);              // ← 关键的一行
+                ChatContentText.Text += $"Deepseek:{answer}{Environment.NewLine}{Environment.NewLine}";
+            }
+            catch (Exception ex)
+            {
+                ChatContentText.Text += $"(请求失败：{ex.Message}){Environment.NewLine}";
+            }
+            finally
+            {
+                SendButton.IsEnabled = true;                     // 不管成功失败都恢复按钮
+                ChatScrollViewer.ScrollToEnd();                  // 滚到底部
+            }
         }
         //MessageBox.Show("按钮接通了(OnSendClick)!");
     }
