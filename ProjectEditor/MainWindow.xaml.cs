@@ -46,9 +46,6 @@ public partial class MainWindow : Window   // partial：这个类被拆成两半
     //    WriteIndented = true → 生成的 JSON 带缩进和换行（人能看懂）；false 会挤成一整行
     //    做成 static    → JsonSerializer 会针对同一个 Options 实例缓存元数据，复用才快
 
-    /// <summary>
-    /// config.json 的结构。**属性名就是 JSON 里的键名**。
-    /// </summary>
     private sealed class Config_file        // 嵌套类：只有 MainWindow 内部用；sealed = 禁止被继承
     {
         public string Config_api_key   { get; set; } = string.Empty;                 // API Key
@@ -97,7 +94,7 @@ public partial class MainWindow : Window   // partial：这个类被拆成两半
         // ══════════ ② 发 HTTP 请求 ══════════
         using var req = new HttpRequestMessage(
             HttpMethod.Post, cfg.Base_url + "/chat/completions");
-        //  ↑ using var：离开方法时自动调用 Dispose()（释放内部的流等资源）。
+        //  ↑ using var：离开方法时自动调用 Dispose()
         //               等价于外面包一层 try/finally { req.Dispose(); }
         //  ↑ POST 到 {BaseUrl}/chat/completions
 
@@ -246,7 +243,7 @@ public partial class MainWindow : Window   // partial：这个类被拆成两半
     //         普通方法必须用 async Task，否则异常会被静默吞掉。
     {
         var input = InputBox.Text.Trim();               // 取输入并去掉首尾空白（用户可能手滑打了空格）
-        if (string.IsNullOrEmpty(api_key) || input == "/API Key")
+        if (string.IsNullOrEmpty(api_key) || input == "/Key")
         //  ↑ 没配 key，或用户手动输入了命令 "/API Key"
         {
             var api_window = new SubWindow();           // 创建设置窗口对象
@@ -260,10 +257,10 @@ public partial class MainWindow : Window   // partial：这个类被拆成两半
                 SaveSettings(cfg);                               // 写回文件
                 //  ↑ 这里必须"先读、再改、再写"。如果直接 new 一个 Config_file 存进去，
             }
-            InputBox.Clear();
         }
-        else if (input == "/Check API Key")
+        else if (input == "/Check")
         {
+            /*
             if (string.IsNullOrEmpty(api_key))
             {
                 ChatContentText.Text += $"(API Key 未设置){Environment.NewLine}";
@@ -272,12 +269,17 @@ public partial class MainWindow : Window   // partial：这个类被拆成两半
             {
                 ChatContentText.Text += $"(当前 API Key:{api_key}){Environment.NewLine}";
             }
-            InputBox.Clear();
+            */
+            var option_window = new AgentOptionWindow();
+            option_window.Owner = this;
+            if (option_window.ShowDialog() == true)
+            {
+                // 这里可以处理子窗口返回的数据
+            }
         }
         else if (input.Length != 0)
         {
             ChatContentText.Text += $"你：{input}{Environment.NewLine}";   // 把自己的话追加到聊天区
-            InputBox.Clear();                                              // 清空输入框
             ChatScrollViewer.ScrollToEnd();                                // 滚到最底部
 
             try
@@ -296,6 +298,7 @@ public partial class MainWindow : Window   // partial：这个类被拆成两半
                 ChatScrollViewer.ScrollToEnd();
             }
         }
+        InputBox.Clear(); 
         //MessageBox.Show("按钮接通了(OnSendClick)!");
     }
 
