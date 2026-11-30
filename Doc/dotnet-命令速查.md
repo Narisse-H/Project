@@ -21,7 +21,7 @@
 ```powershell
 cd "D:\App project\Project\ProjectEditor"
 ```
-
+dotnet new wpf -n Project
 ---
 
 ## 1. 每天都会用的五条
