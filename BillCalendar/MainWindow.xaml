@@ -52,6 +52,7 @@
 
         <ItemsControl x:Name="Daybox"
                       Grid.Row="2">
+
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <UniformGrid Columns="7"/>
@@ -90,6 +91,7 @@
                     </DataTemplate.Triggers>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
+
         </ItemsControl>
 
     </Grid>
