@@ -19,11 +19,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        SetDate(0);
         for (int i = 0; i <= 6; i++)
         {
             Weekline.Items.Add(weekday[i]);
         }
+        SetDate(0);
     }
 
     private string[] weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
