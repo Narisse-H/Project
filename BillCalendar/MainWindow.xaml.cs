@@ -19,5 +19,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        for (int i = 1; i <= 42; i++)
+        {
+            itemsControl.Items.Add(i.ToString());
+        }
     }
 }

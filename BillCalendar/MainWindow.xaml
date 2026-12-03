@@ -10,5 +10,23 @@
     <Grid x:Name="canvasRoot"
           ShowGridLines="True">
 
+        <ItemsControl x:Name="itemsControl">
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="7"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#DDD" BorderThickness="0,0,1,1" MinHeight="60">
+                        <TextBlock Text="{Binding}" Margin="6" FontSize="14"/>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+
+        </ItemsControl>
+
     </Grid>
 </Window>
