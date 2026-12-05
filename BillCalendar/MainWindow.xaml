@@ -16,17 +16,28 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0"
-                   Text="Calendar"
-                   TextAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="24"
-                   FontWeight="Bold"
-                   Margin="3"/>
+        <Grid x:Name="TitleLine"
+              ShowGridLines="True"
+              Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Calendar"
+                       TextAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Padding="12,3"
+                       Margin="3"/>
+
+        </Grid>
 
         <ItemsControl x:Name="Weekline"
                       Grid.Row="1">
-
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <UniformGrid Columns="7"/>
@@ -47,7 +58,6 @@
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
-
         </ItemsControl>
 
         <ItemsControl x:Name="Daybox"
@@ -65,10 +75,33 @@
                             BorderBrush="#DDD"
                             BorderThickness="0,0,1,1"
                             MinHeight="60">
-                        <TextBlock x:Name="DayText"
-                                   Text="{Binding Text}"
-                                   Margin="6"
-                                   FontSize="16"/>
+
+                        <Grid Margin="6">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock x:Name="DayText"
+                                       Grid.Row="0"
+                                       Text="{Binding Text}"
+                                       Margin="6"
+                                       FontSize="16"/>
+
+                            <ItemsControl Grid.Row="1"
+                                          ItemsSource="{Binding Lines}">
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}"
+                                                   FontSize="11"
+                                                   Foreground="#666666"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
                     </Border>
 
                     <DataTemplate.Triggers>
@@ -91,8 +124,6 @@
                     </DataTemplate.Triggers>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
-
         </ItemsControl>
-
     </Grid>
 </Window>
