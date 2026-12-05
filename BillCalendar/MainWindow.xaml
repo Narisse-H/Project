@@ -25,14 +25,28 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Column="0"
-                       Text="Calendar"
-                       TextAlignment="Center"
-                       VerticalAlignment="Center"
-                       FontSize="24"
-                       FontWeight="Bold"
-                       Padding="12,3"
-                       Margin="3"/>
+            <StackPanel Grid.Column="0"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+
+                <TextBlock Text="Calendar:"
+                           TextAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Padding="12,3,0,3"
+                           Margin="3"/>
+
+                <TextBlock x:Name="MonthText"
+                           Text=""
+                           TextAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="20"
+                           Padding="0,3,12,3"
+                           Margin="3"/>
+
+            </StackPanel>
 
             <StackPanel Grid.Column="1"
                         Orientation="Horizontal"

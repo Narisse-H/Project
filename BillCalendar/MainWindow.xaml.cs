@@ -42,11 +42,14 @@ public partial class MainWindow : Window
     private void SetDate(int offset)
     {
         Daybox.Items.Clear();
+        daycells.Clear();
 
         var today = DateTime.Today;
-        var first = new DateTime(today.AddMonths(offset).Year, today.AddMonths(offset).Month, 1);
+        var output_month = today.AddMonths(offset).Month;
+        var output_year = today.AddMonths(offset).Year;
+        var first = new DateTime(output_year, output_month, 1);
         int first_offset = (int)first.DayOfWeek;
-        int days = DateTime.DaysInMonth(today.AddMonths(offset).Year, today.AddMonths(offset).Month);
+        int days = DateTime.DaysInMonth(output_year, output_month);
 
         for (int i = 0; i < 42; i++)
         {
@@ -55,12 +58,14 @@ public partial class MainWindow : Window
             var a_day = new DayCell
             {
                 Text    = date.Day.ToString(),
-                InMonth = date.Month == today.Month && date.Year == today.Year,
+                InMonth = date.Month == output_month && date.Year == output_year,
                 IsToday = date == today
             };
             daycells.Add(a_day);
             Daybox.Items.Add(a_day);
         }
+
+        MonthText.Text = $"{monthname[output_month - 1]} {output_year}";
     }
 
     private void NextMonth(object sender, RoutedEventArgs e)
