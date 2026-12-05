@@ -34,6 +34,26 @@
                        Padding="12,3"
                        Margin="3"/>
 
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+
+                <Button x:Name="LastMonthButton"
+                        Content="Last Month"
+                        VerticalAlignment="Center"
+                        Margin="3"
+                        Padding="24,3"
+                        Click="LastMonth"/>
+
+                <Button x:Name="NextMonthButton"
+                        Content="Next Month"
+                        VerticalAlignment="Center"
+                        Margin="3"
+                        Padding="24,3"
+                        Click="NextMonth"/>
+
+            </StackPanel>
         </Grid>
 
         <ItemsControl x:Name="Weekline"
@@ -49,12 +69,14 @@
                     <Border BorderBrush="#DDD"
                             BorderThickness="0,0,1,1"
                             MinHeight="60">
+
                         <TextBlock Text="{Binding}"
                                    FontWeight="Bold"
                                    TextAlignment="Center"
                                    VerticalAlignment="Center"
                                    Margin="6"
                                    FontSize="14"/>
+
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
@@ -94,10 +116,12 @@
 
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
+
                                         <TextBlock Text="{Binding}"
                                                    FontSize="11"
                                                    Foreground="#666666"
                                                    TextTrimming="CharacterEllipsis"/>
+
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -105,21 +129,26 @@
                     </Border>
 
                     <DataTemplate.Triggers>
+
                         <DataTrigger Binding="{Binding InMonth}"
                                      Value="False">
                             <Setter TargetName="DayText"
                                     Property="Foreground"
                                     Value="#C0C0C0"/>
+
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding IsToday}"
                                      Value="True">
+
                             <Setter TargetName="Cell"
                                     Property="Background"
                                     Value="#FFF0F0"/>
+
                             <Setter TargetName="DayText"
                                     Property="FontWeight"
                                     Value="Bold"/>
+
                         </DataTrigger>
                     </DataTemplate.Triggers>
                 </DataTemplate>

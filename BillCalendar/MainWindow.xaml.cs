@@ -24,10 +24,12 @@ public partial class MainWindow : Window
         {
             Weekline.Items.Add(weekday[i]);
         }
-        SetDate(0);
+        SetDate(month_offset);
     }
 
+    private int month_offset = 0;
     private readonly string[] weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    private readonly string[] monthname = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     private readonly List<DayCell> daycells = [];
     private sealed class DayCell
     {
@@ -59,5 +61,19 @@ public partial class MainWindow : Window
             daycells.Add(a_day);
             Daybox.Items.Add(a_day);
         }
+    }
+
+    private void NextMonth(object sender, RoutedEventArgs e)
+    {
+        month_offset++;
+        SetDate(month_offset);
+        //MessageBox.Show("Next Month button clicked!");
+    }
+
+    private void LastMonth(object sender, RoutedEventArgs e)
+    {
+        month_offset--;
+        SetDate(month_offset);
+        //MessageBox.Show("Last Month button clicked!");
     }
 }
