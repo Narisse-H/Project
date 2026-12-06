@@ -81,4 +81,15 @@ public partial class MainWindow : Window
         SetDate(month_offset);
         //MessageBox.Show("Last Month button clicked!");
     }
+
+    private void AddBill(object sender, RoutedEventArgs e)
+    {
+        var subwindow = new SubWindow();
+        subwindow.Owner = this;
+        if (subwindow.ShowDialog() == true)
+        {
+            //WIP
+        }
+        //MessageBox.Show("Add Bill button clicked!");
+    }
 }

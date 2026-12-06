@@ -20,4 +20,9 @@ public partial class SubWindow : Window
     {
         InitializeComponent();
     }
+
+    private void Check_click(object sender, RoutedEventArgs e)
+    {
+        //MessageBox.Show("Check button clicked!");
+    }
 }

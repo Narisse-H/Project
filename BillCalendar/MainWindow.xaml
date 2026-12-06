@@ -60,6 +60,13 @@
                         Padding="24,3"
                         Click="LastMonth"/>
 
+                <Button x:Name="AddBillButton"
+                        Content="Add Bill"
+                        VerticalAlignment="Center"
+                        Margin="3"
+                        Padding="24,3"
+                        Click="AddBill"/>
+
                 <Button x:Name="NextMonthButton"
                         Content="Next Month"
                         VerticalAlignment="Center"
@@ -72,6 +79,7 @@
 
         <ItemsControl x:Name="Weekline"
                       Grid.Row="1">
+
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <UniformGrid Columns="7"/>
