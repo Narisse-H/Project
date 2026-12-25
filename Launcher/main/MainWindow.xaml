@@ -66,14 +66,8 @@
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
 
                     <!-- Picture Size: 12*12 -->
-                    <Path Data="M2 2 L10 10 M10 2 L2 10"
-                          Width="12"
-                          Height="12"
-                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
-                          StrokeThickness="1.6"
-                          StrokeStartLineCap="Round"
-                          StrokeEndLineCap="Round"
-                          StrokeLineJoin="Round"/>
+                    <Path Style="{StaticResource TitleBarIconStyle}"
+                          Data="M2 2 L10 10 M10 2 L2 10"/>
 
                 </Button>
 
