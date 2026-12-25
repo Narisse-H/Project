@@ -38,10 +38,6 @@
                         <Trigger Property="IsMouseOver"
                                  Value="True">
 
-                            <Setter TargetName="Bd"
-                                    Property="Background"
-                                    Value="#182430"/>
-
                             <Setter Property="Foreground"
                                     Value="#FFFFFF"/>
 
@@ -53,13 +49,13 @@
                                            Value="True"/>
 
                                 <Condition Property="Tag"
-                                           Value="Close"/>
+                                           Value="Function"/>
 
                             </MultiTrigger.Conditions>
 
                             <Setter TargetName="Bd"
                                     Property="Background"
-                                    Value="#C42B2B"/>
+                                    Value="#18A866"/>
 
                             <Setter Property="Foreground"
                                     Value="#FFFFFF"/>
@@ -97,7 +93,5 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-
     </Style>
-
 </ResourceDictionary>

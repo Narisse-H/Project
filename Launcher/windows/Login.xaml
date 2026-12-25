@@ -1,0 +1,80 @@
+﻿<Window x:Class="Launcher.Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Login"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Width="500"
+        Height="200"
+        MinWidth="300"
+        MinHeight="100"
+        WindowStartupLocation="CenterScreen">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="48"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="17"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid x:Name="canvasRoot"
+          ShowGridLines="True">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#0A0F15"/>
+        <Border Grid.Row="1"
+                Background="#0F161F"/>
+
+        <Grid x:Name="TitleRow"
+              Grid.Row="0"
+              ShowGridLines="True">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Login"
+                       Foreground="#5BE7AE"
+                       TextAlignment="Center"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Left"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Margin="10"/>
+
+            <Button x:Name="CloseButton"
+                    Grid.Column="1"
+                    Style="{StaticResource ButtonStyle}"
+                    Tag="Close"
+                    ToolTip="Close"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Margin="5"
+                    Click="CloseWindow"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+
+                <!--  Picture Size: 12*12  -->
+                <Path Style="{StaticResource SmallIconStyle}"
+                      Data="M2 2 L10 10 M10 2 L2 10"/>
+
+            </Button>
+        </Grid>
+
+        <Border Grid.RowSpan="2"
+                BorderBrush="#8036D399"
+                BorderThickness="1"
+                CornerRadius="17"
+                IsHitTestVisible="False"
+                Panel.ZIndex="10"/>
+
+    </Grid>
+</Window>
