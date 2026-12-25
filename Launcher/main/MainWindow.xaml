@@ -42,8 +42,7 @@
                        VerticalAlignment="Center"
                        FontSize="20"
                        FontWeight="Bold"
-                       Padding="5"
-                       Margin="5"/>
+                       Margin="10"/>
 
             <StackPanel Grid.Column="1"
                         Orientation="Horizontal"
@@ -65,12 +64,11 @@
                         Click="CloseWindow"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
 
-                    <!-- Picture Size: 12*12 -->
-                    <Path Style="{StaticResource TitleBarIconStyle}"
+                    <!--  Picture Size: 12*12  -->
+                    <Path Style="{StaticResource IconStyle}"
                           Data="M2 2 L10 10 M10 2 L2 10"/>
 
                 </Button>
-
             </StackPanel>
         </Grid>
 
@@ -88,13 +86,30 @@
                         Orientation="Vertical"
                         VerticalAlignment="Top">
 
-                <Button x:Name="MainPage"
-                        Content="Main"
-                        FontSize="12"
+                <Button x:Name="Home"
+                        Style="{StaticResource FunctionsButtonStyle}"
+                        Tag="Home"
+                        ToolTip="Home"
                         VerticalAlignment="Center"
                         Margin="5"
-                        Padding="5"
-                        Click="CloseWindow"/>
+                        Click="CloseWindow">
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <Path Style="{StaticResource IconStyle}"
+                              Width="18"
+                              Height="18"
+                              Stretch="Uniform"
+                              Data="M3 10.5 L12 3 L21 10.5 M5.5 9.5 V21 H18.5 V9.5 M9.5 21 V15 H14.5 V21"/>
+
+                        <TextBlock Text="Home"
+                                   Margin="8"
+                                   VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Button>
 
                 <Button x:Name="DownloadPage"
                         Content="Download"

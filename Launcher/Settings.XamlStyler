@@ -1,0 +1,16 @@
+{
+    "AttributesTolerance": 1,
+    "KeepFirstAttributeOnSameLine": true,
+    "MaxAttributesPerLine": 1,
+    "MaxAttributeCharactersPerLine": 0,
+    "NewlineExemptionElements": "__NoNewLineElement__",
+    "AttributeIndentation": 0,
+    "AttributeIndentationStyle": 1,
+    "EnableAttributeReordering": false,
+    "SpaceBeforeClosingSlash": false,
+    "PutEndingBracketOnNewLine": false,
+    "FormatMarkupExtension": true,
+    "FormatOnSave": true,
+    "IndentSize": 4,
+    "IndentWithTabs": false
+}
